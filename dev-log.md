@@ -75,3 +75,18 @@ Built with Claude Code, November 2026.
 - The Substack article body still has the 2019 numbers and doesn't mention the clipped index or exclaves.
 - The figure footnotes don't yet credit shijithpk/2024_maps_supplement for the Assam 2023 shapes.
 - The US analysis is for 2024 lines. Redo with 2026 maps once they're published.
+
+<!-- codex-session:01a22aea-edb8-75b2-83d0-60c844621db1:start -->
+## 2026-11-30 10:56 IST | Codex session `01a22aea-edb`
+
+### User prompts
+> produce an additional script here that can ingest a map of constituencies and determine some sort of extent of gerrymandering, based on our existing convex hull algo. maybe i'll want ot host this on my server sometime.
+> Redo it to take a actual image and not a geojson so it is more widely usable. and output can actually mark out highly gerrymandered regions etc.
+> Okay, so what do you call the server? Maybe I will create a subdomain on what you do. What do you want
+
+### Work done
+- Find local map images and check which ones score on the live site.
+- Upload any of these local files to the [Constituency Shape Checker](https://gerrymander.karthiks.co/). All three scored on the live site. - [Bangalore constituencies — PNG](/Users/Karthik/Documents/work/gerrymandering...
+- Touched files: `score_constituency_map.py`, `web/`
+
+<!-- codex-session:01a22aea-edb8-75b2-83d0-60c844621db1:end -->
