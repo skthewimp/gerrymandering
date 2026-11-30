@@ -90,3 +90,16 @@ Built with Claude Code, November 2026.
 - Touched files: `score_constituency_map.py`, `web/`
 
 <!-- codex-session:01a22aea-edb8-75b2-83d0-60c844621db1:end -->
+
+<!-- codex-session:01a22bdf-ab8e-7e81-999a-f5e55d5901e2:start -->
+## 2026-11-30 15:23 IST | Codex session `01a22bdf-ab8`
+
+### User prompts
+> i need to update pi but having issuse: Pi Installer There are many agent harnesses but this one is yours Another pi command is on PATH, and this installer did not install it: /Users/Karthik/.cmuxterm/cmux-cli-shims/91...
+
+### Work done
+- Check which `pi` your shell runs. I’m using the caveman skill and will inspect the shim and install path.
+- `pi --version` reports **1.7.0** through cmux. I checked npm and **1.7.0 is the latest release**. You’re already up to date. The installer saw the cmux shim first on `PATH`. That shim launches your existing npm instal...
+- Touched files: `score_constituency_map.py`, `web/`
+
+<!-- codex-session:01a22bdf-ab8e-7e81-999a-f5e55d5901e2:end -->
