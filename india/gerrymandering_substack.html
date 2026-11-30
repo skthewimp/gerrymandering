@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>India's most gerrymandered constituencies</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 680px; margin: 40px auto; line-height: 1.6; color: #222; padding: 0 16px; }
+  .img { background: #f3e3df; color: #8a2f1e; padding: 10px 14px; font-family: Helvetica, sans-serif; font-size: 14px; }
+  .how { font-family: Helvetica, sans-serif; font-size: 13px; color: #777; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 28px; }
+</style>
+</head>
+<body>
+
+
+<h1>India's most gerrymandered constituencies</h1>
+
+<p><em>This first appeared in <a href="http://www.forbesindia.com/article/special/forbes-india-investigation-indias-most-gerrymandered-constituencies/53011/1">Forbes India</a> in April 2019, just before the <a href="https://en.wikipedia.org/wiki/2019_Indian_general_election">2019 Lok Sabha elections</a>. I've redrawn the maps. Most of India still votes on the same lines, except Assam, which was <a href="https://en.wikipedia.org/wiki/Delimitation_Commission_of_India">re-delimited</a> in 2023. The state map at the end uses Assam's new lines (it is still the most gerrymandered state). Kaliabor no longer exists, but its successor Kaziranga fills just 42% of its convex hull.</em></p>
+
+<p>According to a friend, the map of my assembly constituency (<a href="https://en.wikipedia.org/wiki/Padmanabhanagar_Assembly_constituency">Padmanabhanagar</a> in Bangalore South) looks like a hen doing ballet. If you think that sounds preposterous, I invite you to see the map for yourself and draw your own conclusions.</p>
+
+<p class="img"><strong>[IMAGE: 1_padmanabhanagar.png]</strong></p>
+
+<p>If you were to say that it looks like some other creature, or plant, or concept, I wouldn't blame you. For interpreting the shapes of assembly and parliamentary constituencies in India can be a good substitute for the <a href="https://en.wikipedia.org/wiki/Rorschach_test">Rorschach test</a>.</p>
+
+<p>Theoretically, barring national and state boundaries, and coastlines, maps of parliamentary and assembly constituencies should be <a href="https://en.wikipedia.org/wiki/Convex_polygon">convex polygons</a>. To refresh your geometry, convex polygons are closed figures which don't have any internal angles that are more than 180 degrees. A more rigorous definition of convex polygons is that if you select any two points at random from inside the polygon and connect them with a line segment, the entirety of the segment will lie in the interior of the polygon.</p>
+
+<p>For this piece, however, you don't need to concern yourself with so much rigour - you can think of convex polygons as polygons that don't have weird appendages sticking out, like the Padmanabhanagar map above. Instead, convex polygons are well formed figures, such as squares and hexagons (that said, squares and hexagons can also be non-convex, but let's not complicate things here).</p>
+
+<p>The main reasons constituencies in India don't form well-formed figures is due to the concept called "<a href="https://en.wikipedia.org/wiki/Gerrymandering">Gerrymandering</a>". Now, there's nothing Indian about Gerrymandering - it was first implemented by one <a href="https://en.wikipedia.org/wiki/Elbridge_Gerry">Elbridge Gerry</a>, who redrew the districts (constituencies) of Massachusetts state in the early 1800s to maximise his chances of re-election. The shape of the district that Gerry drew was so bizarre that critics compared it to a mythical salamander, which was named "Gerrymander".</p>
+
+<p>The set of constituencies in India that went to polls in 2019 were drawn up in the mid-2000s by the <a href="https://en.wikipedia.org/wiki/Delimitation_Commission_of_India">Delimitation Commission</a>, based on data from the <a href="https://en.wikipedia.org/wiki/2001_census_of_India">2001 census</a>. It is not hard to see that most constituencies have some component or the other jutting out, even when there's no inter-state border or coastline involved. In most cases, it can be explained by some political interest or the other wanting lines drawn in a certain way to aid electoral arithmetic. In most cases, the lines are first drawn at the most granular level ("wards" of municipal corporations such as the <a href="https://en.wikipedia.org/wiki/Bruhat_Bengaluru_Mahanagara_Palike">BBMP</a>, or other divisions of assembly constituencies), and then these divisions are rolled up to form assembly and parliamentary constituencies. Mathematically it is not easy to put together a set of weird shapes and get a regular shape (unless you're a skilled <a href="https://en.wikipedia.org/wiki/Tetris">tetris</a> player, that is), and so assembly and parliamentary constituencies end up with weird shapes as well.</p>
+
+<p>In a lot of cases, even with significant domain knowledge, it is not easy to tell which candidate or party would benefit from the way the lines on the electoral map are drawn. Nevertheless, it is an interesting intellectual exercise to find out which are the most gerrymandered parliamentary constituencies, and which are the states with the most gerrymandered constituencies.</p>
+
+<p>To start with, we need a metric to measure how gerrymandered a constituency is. The discussion on convex polygons gives us some good intuition - what if we can draw a convex polygon around the constituency map, and see how tightly we can draw this polygon? This convex polygon will no doubt touch and coincide with the constituency map in several places, but a more gerrymandered constituency will have large areas that are within the polygon and not the constituency.</p>
+
+<p>In computer science, this kind of a convex polygon that circumscribes a given area has a name - it is called a <a href="https://en.wikipedia.org/wiki/Convex_hull">convex hull</a>. And <a href="https://en.wikipedia.org/wiki/Convex_hull_algorithms">standardised algorithms</a> exist to compute the convex hull of a polygon. Thus, given the shape files of a constituency (made available by the Election Commission), we can draw a tight convex polygon around each constituency, and see how much of the area of the convex polygon is occupied by the constituency. <strong>The lower this number, the more likely that the constituency has been gerrymandered.</strong></p>
+
+<p>This is what the four parliamentary constituencies that cover most of Bangalore city look like (I'd written about <a href="https://www.noenthuda.com/2015/04/21/gerrymandering-in-bangalore/">gerrymandering in Bangalore</a> on my blog a few years earlier):</p>
+
+<p class="img"><strong>[IMAGE: 2_bangalore_constituencies.png]</strong></p>
+
+<p>Clearly the constituency shapes are Rorschach Test worthy - and none more so than <a href="https://en.wikipedia.org/wiki/Bangalore_North_Lok_Sabha_constituency">Bangalore North</a> (in red on the map). Can we see what the convex hull of Bangalore North looks like (the above map is bounded by the city limits but the below map is not. Hence the below map looks larger)?</p>
+
+<p class="img"><strong>[IMAGE: 3_bangalore_north_hull.png]</strong></p>
+
+<p>Again you are free to draw your conclusions on what this looks like, but what is clear is that the constituency itself (in red) occupies a very small portion of the enclosing (dashed) convex polygon. In fact, calculating areas (standard statistics packages such as R's <a href="https://r-spatial.github.io/sf/reference/geos_unary.html">sf</a> offer easy routines to calculate areas of polygons), we find that <strong>the constituency occupies only 51% of the area of the enclosing polygon</strong>. This is a rather low number, with the national average being 72% (this excludes constituencies with more than one "component" such as Daman and Diu, or Pondicherry).</p>
+
+<p>That, however, doesn't mean that Bangalore North is the most gerrymandered constituency in India by our measure. It lies in fourth position, with the "top spot" taken by <a href="https://en.wikipedia.org/wiki/Kaliabor_Lok_Sabha_constituency">Kaliabor</a> in Assam, which occupies <strong>just 39% of the area of its convex hull</strong>. Second place is taken by <a href="https://en.wikipedia.org/wiki/Jhargram_Lok_Sabha_constituency">Jhargram</a> in West Bengal, whose border with Jharkhand is not sufficient reason to explain its weird shape.</p>
+
+<p class="img"><strong>[IMAGE: 4_most_gerrymandered_constituencies.png]</strong></p>
+
+<p>While you try to guess what shapes these constituencies look like, we can move to finding the states with the most gerrymandered constituencies. For this, we use the same metric, but simply average it by state. Now, this measure might be biased by the fact that constituency borders necessarily need to respect state borders, and with some state borders forming weird shapes, some constituencies will necessarily look gerrymandered (such as <a href="https://en.wikipedia.org/wiki/Darjeeling_Lok_Sabha_constituency">Darjeeling</a> or <a href="https://en.wikipedia.org/wiki/Chittoor_Lok_Sabha_constituency">Chittoor</a> above).</p>
+
+<p class="img"><strong>[IMAGE: 5_most_and_least_gerrymandered_states.png]</strong></p>
+
+<p>There is no surprise that Assam, that has the most gerrymandered constituency, is also the most gerrymandered state. There is no surprise either that West Bengal comes in second place. Not counting small states (with fewer than 10 constituencies), <strong>the least gerrymandered state is Madhya Pradesh, followed by Uttar Pradesh</strong>. Now, that is perhaps something you would not have expected to see!</p>
+
+</body>
+</html>

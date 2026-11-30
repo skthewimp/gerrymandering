@@ -1,0 +1,9 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf
+# zip of the same 2019 files that sit loose next to it
+archive/2019-forbes-article/Archive.zip
+# 79 MB Keynote of draft charts; same 7 slides as gerrymander.pdf beside it
+archive/2019-forbes-article/gerrymandering.key
